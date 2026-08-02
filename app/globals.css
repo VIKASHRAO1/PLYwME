@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import 'leaflet/dist/leaflet.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+  PlayVerse arena theme — 5 colors total:
+  neon lime (primary) · ember orange (accent) · void navy-black (background)
+  · steel slate (muted/secondary) · off-white (foreground)
+*/
+:root,
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.16 0.024 264);
+  --foreground: oklch(0.97 0.005 260);
+
+  --card: oklch(0.21 0.028 264 / 0.82);
+  --card-foreground: oklch(0.97 0.005 260);
+  --popover: oklch(0.21 0.028 264);
+  --popover-foreground: oklch(0.97 0.005 260);
+
+  --primary: oklch(0.87 0.21 128);
+  --primary-foreground: oklch(0.18 0.05 130);
+
+  --secondary: oklch(0.27 0.03 264 / 0.85);
+  --secondary-foreground: oklch(0.97 0.005 260);
+
+  --muted: oklch(0.27 0.03 264 / 0.7);
+  --muted-foreground: oklch(0.7 0.02 262);
+
+  --accent: oklch(0.7 0.19 42);
+  --accent-foreground: oklch(0.16 0.03 40);
+
+  --destructive: oklch(0.62 0.23 25);
+
+  --border: oklch(0.87 0.21 128 / 0.14);
+  --input: oklch(0.3 0.03 264);
+  --ring: oklch(0.87 0.21 128 / 0.55);
+
+  --chart-1: oklch(0.87 0.21 128);
+  --chart-2: oklch(0.7 0.19 42);
+  --chart-3: oklch(0.72 0.13 210);
+  --chart-4: oklch(0.55 0.04 264);
+  --chart-5: oklch(0.35 0.03 264);
+
+  --radius: 0.75rem;
+
+  --sidebar: oklch(0.185 0.026 264 / 0.9);
+  --sidebar-foreground: oklch(0.97 0.005 260);
+  --sidebar-primary: oklch(0.87 0.21 128);
+  --sidebar-primary-foreground: oklch(0.18 0.05 130);
+  --sidebar-accent: oklch(0.27 0.03 264 / 0.8);
+  --sidebar-accent-foreground: oklch(0.97 0.005 260);
+  --sidebar-border: oklch(0.87 0.21 128 / 0.12);
+  --sidebar-ring: oklch(0.87 0.21 128 / 0.5);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Neon text */
+  .text-glow {
+    text-shadow: 0 0 24px oklch(0.87 0.21 128 / 0.55), 0 0 4px oklch(0.87 0.21 128 / 0.4);
+  }
+
+  /* Neon halo for buttons, bars, badges */
+  .glow-primary {
+    box-shadow: 0 0 0 1px oklch(0.87 0.21 128 / 0.35), 0 0 18px -2px oklch(0.87 0.21 128 / 0.45),
+      0 0 44px -12px oklch(0.87 0.21 128 / 0.35);
+  }
+  .glow-accent {
+    box-shadow: 0 0 0 1px oklch(0.7 0.19 42 / 0.35), 0 0 18px -2px oklch(0.7 0.19 42 / 0.45);
+  }
+
+  /* Frosted arcade panel */
+  .panel {
+    backdrop-filter: blur(14px) saturate(140%);
+    background-image: linear-gradient(to bottom, oklch(1 0 0 / 0.04), oklch(1 0 0 / 0) 45%);
+  }
+
+  /* Arena floor grid */
+  .arena-grid {
+    background-image: linear-gradient(oklch(0.87 0.21 128 / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.87 0.21 128 / 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Diagonal HUD hatching for hero blocks */
+  .hud-stripes {
+    background-image: repeating-linear-gradient(
+      135deg,
+      oklch(0.87 0.21 128 / 0.06) 0px,
+      oklch(0.87 0.21 128 / 0.06) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2.8s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: float-slow 14s ease-in-out infinite;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+.leaflet-container {
+  background: var(--secondary);
+  font-family: inherit;
+  z-index: 0;
+}
+.leaflet-control-attribution {
+  background: oklch(0.16 0.024 264 / 0.85) !important;
+  color: var(--muted-foreground) !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: var(--muted-foreground) !important;
+}
+.leaflet-bar,
+.leaflet-bar a {
+  background: oklch(0.21 0.028 264) !important;
+  color: var(--foreground) !important;
+  border-color: oklch(0.87 0.21 128 / 0.2) !important;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: oklch(0.21 0.028 264) !important;
+  color: var(--foreground) !important;
+  border-radius: 12px;
+}
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+.pv-marker {
+  background: transparent;
+  border: 0;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px oklch(0.87 0.21 128 / 0.35), 0 0 16px -4px oklch(0.87 0.21 128 / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 1px oklch(0.87 0.21 128 / 0.55), 0 0 30px -2px oklch(0.87 0.21 128 / 0.6);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-glow,
+  .animate-float-slow {
+    animation: none;
+  }
+}
